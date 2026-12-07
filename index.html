@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Bijan Lungga Bhasmara — Portofolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#fafafa; --ink:#0a0a0a; --muted:#6e6e6e; --line:#dcdcdc;
+  --serif:"Instrument Serif","Times New Roman",Georgia,serif;
+  --sans:"Inter Tight","Segoe UI",system-ui,sans-serif;
+  color-scheme:light; box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){--bg:#0a0a0a;--ink:#f4f4f4;--muted:#8f8f8f;--line:#2a2a2a;color-scheme:dark}
+}
+:root[data-theme="dark"]{--bg:#0a0a0a;--ink:#f4f4f4;--muted:#8f8f8f;--line:#2a2a2a;color-scheme:dark}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:5rem}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1.05rem/1.65 var(--sans);-webkit-font-smoothing:antialiased}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.wrap{max-width:70rem;margin:0 auto;padding:0 clamp(1.25rem,4vw,2.5rem)}
+
+/* Bilah atas */
+.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.bar .wrap{display:flex;justify-content:space-between;align-items:center;height:3.75rem}
+.logo{font:400 1.5rem var(--serif);text-decoration:none}
+.bar nav{display:flex;align-items:center;gap:1.5rem;font-size:.95rem;font-weight:500}
+.bar nav a{text-decoration:none;color:var(--muted)}
+.bar nav a:hover{color:var(--ink)}
+.theme{font:inherit;font-size:.9rem;font-weight:500;cursor:pointer;background:none;color:var(--ink);border:1px solid var(--line);border-radius:2rem;padding:.3rem .9rem}
+.theme:hover{border-color:var(--ink)}
+
+/* Hero */
+.hero{display:grid;grid-template-columns:minmax(0,1fr) 19rem;gap:clamp(2rem,6vw,5rem);align-items:center;padding:clamp(3.5rem,9vw,7rem) clamp(1.25rem,4vw,2.5rem)}
+.status{display:inline-flex;align-items:center;gap:.6rem;color:var(--muted);font-size:.95rem;margin:0 0 2rem}
+.status::before{content:"";width:.55rem;height:.55rem;border-radius:50%;background:var(--ink)}
+.hero h1{font:400 clamp(2.2rem,5vw,3.6rem)/1.08 var(--serif);letter-spacing:-.02em;margin:0 0 1.5rem}
+.hero h1 em{font-style:italic}
+.hero p{max-width:34rem;color:var(--muted);font-size:1.15rem;margin:0}
+
+.intro{min-width:0}
+.photo{margin:0;width:100%;aspect-ratio:1;border-radius:50%;overflow:hidden;border:1.5px dashed var(--line);display:grid;place-items:center;text-align:center;color:var(--muted);font-size:.9rem}
+.photo img{width:100%;height:100%;object-fit:cover;display:block;filter:grayscale(1)}
+
+/* Seksi */
+section{padding:clamp(3rem,7vw,5.5rem) 0;border-top:1px solid var(--line)}
+.head{display:grid;grid-template-columns:12rem 1fr;gap:2rem}
+h2{font:400 2rem/1.1 var(--serif);margin:0}
+.about p{font-size:1.35rem;line-height:1.5;margin:0 0 1.5rem;max-width:38rem}
+.skills{display:flex;flex-wrap:wrap;gap:.5rem;margin:2rem 0 0;padding:0;list-style:none}
+.skills li{border:1px solid var(--line);border-radius:2rem;padding:.2rem .9rem;font-size:.92rem;color:var(--muted)}
+
+/* Proyek: baris besar, terbalik saat disorot */
+.rows{margin-top:2.5rem;border-top:1px solid var(--line)}
+.row{display:grid;grid-template-columns:12rem 1fr auto;gap:2rem;align-items:baseline;padding:2rem 1rem;margin:0 -1rem;border-bottom:1px solid var(--line);text-decoration:none;transition:background-color .25s,color .25s}
+.row:hover,.row:focus-visible{background:var(--ink);color:var(--bg);outline-offset:-2px}
+.row .meta{font-size:.92rem;color:var(--muted)}
+.row h3{font:400 clamp(1.8rem,4vw,2.9rem)/1.1 var(--serif);margin:0 0 .6rem}
+.row p{margin:0;max-width:34rem;color:var(--muted);font-size:1rem}
+.row:hover .meta,.row:hover p,.row:focus-visible .meta,.row:focus-visible p{color:var(--bg);opacity:.75}
+.arrow{font-size:1.8rem;transition:transform .25s}
+.row:hover .arrow{transform:translate(4px,-4px)}
+
+.blog-all{display:inline-block;margin-top:2rem;font-weight:500;text-underline-offset:.2em}
+
+/* Kontak: blok terbalik */
+.contact{background:var(--ink);color:var(--bg);border-top:0;padding:clamp(4rem,9vw,7rem) 0 2.5rem}
+.contact h2{font-size:clamp(2.4rem,7vw,5rem);margin:0 0 2rem}
+.mail{display:inline-block;font:400 clamp(1.4rem,4.6vw,3.2rem)/1.15 var(--serif);word-break:break-all;text-decoration-thickness:1px;text-underline-offset:.15em}
+.actions{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:2rem}
+.actions a,.actions button{font:500 .95rem var(--sans);cursor:pointer;text-decoration:none;color:var(--bg);background:none;border:1px solid color-mix(in srgb,var(--bg) 40%,transparent);border-radius:2rem;padding:.45rem 1.1rem}
+.actions a:hover,.actions button:hover{background:var(--bg);color:var(--ink)}
+.contact :focus-visible{outline-color:var(--bg)}
+.foot{margin-top:5rem;color:var(--bg);opacity:.6;font-size:.88rem}
+
+@media (max-width:760px){
+  .head{grid-template-columns:1fr;gap:1.25rem}
+  .row{grid-template-columns:1fr auto;gap:.5rem 1rem;padding:1.6rem 1rem}
+  .row .meta{grid-column:1/-1}
+  .bar nav a{display:none}
+  .hero{grid-template-columns:1fr;gap:2rem}
+  .photo{max-width:14rem;order:-1}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.row,.arrow{transition:none}}
+</style>
+</head>
+<body>
+<header class="bar">
+  <div class="wrap">
+    <a class="logo" href="#">Bijan Lungga Bhasmara</a>
+    <nav aria-label="Navigasi utama">
+      <a href="#tentang">Tentang</a>
+      <a href="#proyek">Proyek</a>
+      <a href="#blog">Blog</a>
+      <a href="#kontak">Kontak</a>
+      <button id="themeBtn" class="theme" type="button">Gelap / terang</button>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="wrap hero">
+    <div class="intro">
+      <h1>Merancang dan membangun produk digital yang rapi dan mudah dipakai.</h1>
+      <p>Saya Bijan Lungga Bhasmara, mahasiswa Informatika di Pradita University. Saya merancang dan membuat situs serta aplikasi yang rapi dan mudah dipakai.</p>
+    </div>
+    <!-- Ganti isi figure dengan <img src="foto.jpg" alt="Bijan Lungga Bhasmara"> -->
+    <figure class="photo" aria-label="Foto profil"><span>Foto profil</span></figure>
+  </div>
+
+  <section id="tentang" class="about">
+    <div class="wrap head">
+      <h2>Tentang</h2>
+      <div>
+        <p>Saya tertarik pada pengembangan web, basis data, dan desain antarmuka. Lewat tugas kuliah dan kerja tim, saya belajar mengubah kebutuhan yang samar menjadi produk yang jelas.</p>
+        <p>Di luar kuliah, saya menulis di blog Sunyi Yang Diusik tentang hukum dan kebebasan berekspresi.</p>
+        <ul class="skills">
+          <li>HTML &amp; CSS</li><li>JavaScript</li><li>SQL</li><li>Git</li><li>Figma</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="proyek">
+    <div class="wrap">
+      <div class="head"><h2>Proyek</h2><p style="margin:0;color:var(--muted)">Tugas kuliah dan karya pilihan.</p></div>
+      <div class="rows">
+        <a class="row" href="https://github.com/BijanLungga/SkillSwap-Project" target="_blank" rel="noopener noreferrer">
+          <span class="meta">Rekayasa Perangkat Lunak, 2026</span>
+          <div><h3>SkillSwap</h3><p>SkillSwap — Platform Pertukaran Keahlian Antar-Pengguna (Peer-to-Peer)</p></div>
+          <span class="arrow" aria-hidden="true">↗</span>
+        </a>
+        <a class="row" href="https://github.com/FredericEmmanuel/Quorum" target="_blank" rel="noopener noreferrer">
+          <span class="meta">Pemrograman Web, 2026</span>
+          <div><h3>Quorum</h3><p>Aplikasi web untuk mengelola anggota, kegiatan, pendaftaran, dan kehadiran Unit Kegiatan Mahasiswa (UKM). Dibuat dengan PHP murni + MySQL (PDO), tanpa framework.</p></div>
+          <span class="arrow" aria-hidden="true">↗</span>
+        </a>
+        <a class="row" href="https://www.youtube.com/watch?v=O-R9jd0KgrE" target="_blank" rel="noopener noreferrer">
+          <span class="meta">Kewarganegaraan, 2026</span>
+          <div><h3>Videografis Kewarganegaraan</h3><p>Video Editor</p></div>
+          <span class="arrow" aria-hidden="true">↗</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section id="blog">
+    <div class="wrap">
+      <div class="head"><h2>Blog</h2><p style="margin:0;color:var(--muted)">Kajian dan tulisan tentang hukum dan kebebasan berekspresi.</p></div>
+      <div class="rows">
+        <a class="row" href="https://blog-sunyi-yang-di-usik.vercel.app/" target="_blank" rel="noopener noreferrer">
+          <span class="meta">Blog</span>
+          <div><h3>Sunyi Yang Diusik</h3><p>Blog tentang batas kebebasan berekspresi, dengan studi kasus Hari Raya Nyepi 2026 di Bali.</p></div>
+          <span class="arrow" aria-hidden="true">↗</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section id="kontak" class="contact">
+    <div class="wrap">
+      <h2>Hit me up!</h2>
+      <a id="emailLink" class="mail" href="mailto:bijan.lungga@gmail.com">bijan.lungga@gmail.com</a>
+      <div class="actions">
+        <button id="copyBtn" type="button">Salin email</button>
+        <a href="https://github.com/BijanLungga" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+      </div>
+      <p class="foot">© 2026 Bijan Lungga Bhasmara</p>
+    </div>
+  </section>
+</main>
+
+<script>
+(function(){
+  var root=document.documentElement;
+  try{var s=localStorage.getItem("portfolio-theme");if(s==="light"||s==="dark")root.setAttribute("data-theme",s)}catch(e){}
+  document.getElementById("themeBtn").addEventListener("click",function(){
+    var cur=root.getAttribute("data-theme")||(window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");
+    var next=cur==="dark"?"light":"dark";
+    root.setAttribute("data-theme",next);
+    try{localStorage.setItem("portfolio-theme",next)}catch(e){}
+  });
+  var cb=document.getElementById("copyBtn"),em=document.getElementById("emailLink").textContent.trim();
+  cb.addEventListener("click",function(){
+    var t=document.createElement("textarea");t.value=em;t.setAttribute("readonly","");t.style.position="absolute";t.style.left="-9999px";
+    document.body.appendChild(t);t.select();
+    try{document.execCommand("copy");cb.textContent="Tersalin";setTimeout(function(){cb.textContent="Salin email"},2000)}catch(e){}
+    document.body.removeChild(t);
+  });
+})();
+</script>
+</body>
+</html>
