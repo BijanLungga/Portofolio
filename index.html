@@ -58,14 +58,16 @@ h2{font:400 2rem/1.1 var(--serif);margin:0}
 
 /* Proyek: baris besar, terbalik saat disorot */
 .rows{margin-top:2.5rem;border-top:1px solid var(--line)}
-.row{display:grid;grid-template-columns:12rem 1fr auto;gap:2rem;align-items:baseline;padding:2rem 1rem;margin:0 -1rem;border-bottom:1px solid var(--line);text-decoration:none;transition:background-color .25s,color .25s}
+.row{display:grid;grid-template-columns:12rem minmax(0,1fr) 10rem auto;gap:1.5rem;align-items:center;padding:2rem 1rem;margin:0 -1rem;border-bottom:1px solid var(--line);text-decoration:none;transition:background-color .25s,color .25s}
 .row:hover,.row:focus-visible{background:var(--ink);color:var(--bg);outline-offset:-2px}
 .row .meta{font-size:.92rem;color:var(--muted)}
 .row h3{font:400 clamp(1.8rem,4vw,2.9rem)/1.1 var(--serif);margin:0 0 .6rem}
 .row p{margin:0;max-width:34rem;color:var(--muted);font-size:1rem}
 .row:hover .meta,.row:hover p,.row:focus-visible .meta,.row:focus-visible p{color:var(--bg);opacity:.75}
+.project-photo{aspect-ratio:4/3;margin:0;border:1px dashed var(--line);border-radius:.5rem;background:color-mix(in srgb,var(--bg) 90%,var(--line));display:grid;place-items:center;padding:.75rem;text-align:center;color:var(--muted);font-size:.85rem;line-height:1.35}
 .arrow{font-size:1.8rem;transition:transform .25s}
 .row:hover .arrow{transform:translate(4px,-4px)}
+.row:hover .project-photo,.row:focus-visible .project-photo{background:var(--ink);border-color:color-mix(in srgb,var(--bg) 40%,transparent);color:var(--bg)}
 
 .blog-all{display:inline-block;margin-top:2rem;font-weight:500;text-underline-offset:.2em}
 
@@ -81,8 +83,11 @@ h2{font:400 2rem/1.1 var(--serif);margin:0}
 
 @media (max-width:760px){
   .head{grid-template-columns:1fr;gap:1.25rem}
-  .row{grid-template-columns:1fr auto;gap:.5rem 1rem;padding:1.6rem 1rem}
+  .row{grid-template-columns:minmax(0,1fr) auto;gap:.75rem 1rem;padding:1.6rem 1rem}
   .row .meta{grid-column:1/-1}
+  .row>div{grid-column:1;grid-row:2}
+  .project-photo{grid-column:1/-1;grid-row:3;width:100%;max-width:22rem}
+  .row .arrow{grid-column:2;grid-row:2;align-self:start}
   .bar nav a{display:none}
   .hero{grid-template-columns:1fr;gap:2rem}
   .photo{max-width:14rem;order:-1}
@@ -133,16 +138,19 @@ h2{font:400 2rem/1.1 var(--serif);margin:0}
         <a class="row" href="https://github.com/BijanLungga/SkillSwap-Project" target="_blank" rel="noopener noreferrer">
           <span class="meta">Rekayasa Perangkat Lunak, 2026</span>
           <div><h3>SkillSwap</h3><p>SkillSwap — Platform Pertukaran Keahlian Antar-Pengguna (Peer-to-Peer)</p></div>
+          <figure class="project-photo" role="img" aria-label="Tempat foto proyek SkillSwap"><span>Foto proyek SkillSwap</span></figure>
           <span class="arrow" aria-hidden="true">↗</span>
         </a>
         <a class="row" href="https://github.com/FredericEmmanuel/Quorum" target="_blank" rel="noopener noreferrer">
           <span class="meta">Pemrograman Web, 2026</span>
           <div><h3>Quorum</h3><p>Aplikasi web untuk mengelola anggota, kegiatan, pendaftaran, dan kehadiran Unit Kegiatan Mahasiswa (UKM). Dibuat dengan PHP murni + MySQL (PDO), tanpa framework.</p></div>
+          <figure class="project-photo" role="img" aria-label="Tempat foto proyek Quorum"><span>Foto proyek Quorum</span></figure>
           <span class="arrow" aria-hidden="true">↗</span>
         </a>
         <a class="row" href="https://www.youtube.com/watch?v=O-R9jd0KgrE" target="_blank" rel="noopener noreferrer">
           <span class="meta">Kewarganegaraan, 2026</span>
           <div><h3>Videografis Kewarganegaraan</h3><p>Berperan sebagai video editor, saya merangkai footage, mengolah visual dan audio, serta menyusun alur cerita agar pesan kewarganegaraan tersampaikan dengan jelas dan menarik.</p></div>
+          <figure class="project-photo" role="img" aria-label="Tempat foto videografis kewarganegaraan"><span>Foto videografis</span></figure>
           <span class="arrow" aria-hidden="true">↗</span>
         </a>
       </div>
@@ -156,6 +164,7 @@ h2{font:400 2rem/1.1 var(--serif);margin:0}
         <a class="row" href="https://blog-sunyi-yang-di-usik.vercel.app/" target="_blank" rel="noopener noreferrer">
           <span class="meta">Blog</span>
           <div><h3>Sunyi Yang Diusik</h3><p>Blog tentang batas kebebasan berekspresi, dengan studi kasus Hari Raya Nyepi 2026 di Bali.</p></div>
+          <figure class="project-photo" role="img" aria-label="Tempat foto blog Sunyi Yang Diusik"><span>Foto blog</span></figure>
           <span class="arrow" aria-hidden="true">↗</span>
         </a>
       </div>
