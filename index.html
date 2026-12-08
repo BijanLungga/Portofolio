@@ -59,15 +59,23 @@ h2{font:400 2rem/1.1 var(--serif);margin:0}
 /* Proyek: baris besar, terbalik saat disorot */
 .rows{margin-top:2.5rem;border-top:1px solid var(--line)}
 .row{display:grid;grid-template-columns:10rem minmax(0,1fr) 16rem auto;gap:1rem;align-items:center;padding:2rem 1rem;margin:0 -1rem;border-bottom:1px solid var(--line);text-decoration:none;transition:background-color .25s,color .25s}
-.row:hover,.row:focus-visible{background:var(--ink);color:var(--bg);outline-offset:-2px}
+.row:hover,.row:focus-within{background:var(--ink);color:var(--bg)}
 .row .meta{font-size:.92rem;color:var(--muted)}
 .row h3{font:400 clamp(1.8rem,4vw,2.9rem)/1.1 var(--serif);margin:0 0 .6rem}
 .row p{margin:0;max-width:34rem;color:var(--muted);font-size:1rem}
-.row:hover .meta,.row:hover p,.row:focus-visible .meta,.row:focus-visible p{color:var(--bg);opacity:.75}
-.project-photo{aspect-ratio:4/3;margin:0;border:1px dashed var(--line);border-radius:.5rem;background:color-mix(in srgb,var(--bg) 90%,var(--line));display:grid;place-items:center;padding:.75rem;text-align:center;color:var(--muted);font-size:.85rem;line-height:1.35}
-.arrow{font-size:1.8rem;transition:transform .25s}
+.row:hover .meta,.row:hover p,.row:focus-within .meta,.row:focus-within p{color:var(--bg);opacity:.75}
+.project-link{color:inherit;text-decoration:none}
+.project-photo{aspect-ratio:4/3;width:100%;margin:0;border:1px dashed var(--line);border-radius:.5rem;background:color-mix(in srgb,var(--bg) 90%,var(--line));display:grid;place-items:center;padding:.75rem;text-align:center;color:var(--muted);font:400 .85rem/1.35 var(--sans);cursor:zoom-in}
+.project-photo img{width:100%;height:100%;display:block;object-fit:cover}
+.arrow{font-size:1.8rem;text-decoration:none;transition:transform .25s}
 .row:hover .arrow{transform:translate(4px,-4px)}
-.row:hover .project-photo,.row:focus-visible .project-photo{background:var(--ink);border-color:color-mix(in srgb,var(--bg) 40%,transparent);color:var(--bg)}
+.row:hover .project-photo,.row:focus-within .project-photo{background:var(--ink);border-color:color-mix(in srgb,var(--bg) 40%,transparent);color:var(--bg)}
+.photo-viewer{position:fixed;max-width:min(90vw,60rem);max-height:90vh;padding:1rem;border:1px solid var(--line);border-radius:.75rem;background:var(--bg);color:var(--ink)}
+.photo-viewer::backdrop{background:rgb(0 0 0 / .78)}
+.photo-viewer img{display:block;max-width:calc(90vw - 2rem);max-height:75vh;object-fit:contain}
+.photo-viewer img[hidden],.photo-viewer-placeholder[hidden]{display:none}
+.photo-viewer-placeholder{min-width:min(70vw,30rem);min-height:12rem;border:1px dashed var(--line);border-radius:.5rem;display:grid;place-items:center;padding:1rem;text-align:center;color:var(--muted)}
+.photo-viewer-close{display:block;margin:0 0 .75rem auto;border:1px solid var(--line);border-radius:2rem;padding:.3rem .9rem;background:transparent;color:inherit;font:500 .9rem var(--sans);cursor:pointer}
 
 .blog-all{display:inline-block;margin-top:2rem;font-weight:500;text-underline-offset:.2em}
 
@@ -135,28 +143,28 @@ h2{font:400 2rem/1.1 var(--serif);margin:0}
     <div class="wrap">
       <div class="head"><h2>Proyek</h2><p style="margin:0;color:var(--muted)">Tugas kuliah dan karya pilihan.</p></div>
       <div class="rows">
-        <a class="row" href="https://github.com/BijanLungga/SkillSwap-Project" target="_blank" rel="noopener noreferrer">
+        <article class="row">
           <span class="meta">Rekayasa Perangkat Lunak, 2026</span>
-          <div><h3>SkillSwap</h3><p>SkillSwap — Platform Pertukaran Keahlian Antar-Pengguna (Peer-to-Peer)</p></div>
-          <figure class="project-photo" role="img" aria-label="Tempat foto proyek SkillSwap"><span>Foto proyek SkillSwap</span></figure>
-          <span class="arrow" aria-hidden="true">↗</span>
-        </a>
-        <a class="row" href="https://github.com/FredericEmmanuel/Quorum" target="_blank" rel="noopener noreferrer">
+          <div><h3><a class="project-link" href="https://github.com/BijanLungga/SkillSwap-Project" target="_blank" rel="noopener noreferrer">SkillSwap</a></h3><p>SkillSwap — Platform Pertukaran Keahlian Antar-Pengguna (Peer-to-Peer)</p></div>
+          <button class="project-photo" type="button" aria-label="Buka pratinjau foto SkillSwap"><span>Foto proyek SkillSwap</span></button>
+          <a class="arrow" href="https://github.com/BijanLungga/SkillSwap-Project" target="_blank" rel="noopener noreferrer" aria-label="Buka proyek SkillSwap">↗</a>
+        </article>
+        <article class="row">
           <span class="meta">Pemrograman Web, 2026</span>
-          <div><h3>Quorum</h3><p>Aplikasi web untuk mengelola anggota, kegiatan, pendaftaran, dan kehadiran Unit Kegiatan Mahasiswa (UKM). Dibuat dengan PHP murni + MySQL (PDO), tanpa framework.</p></div>
-          <figure class="project-photo" role="img" aria-label="Tempat foto proyek Quorum"><span>Foto proyek Quorum</span></figure>
-          <span class="arrow" aria-hidden="true">↗</span>
-        </a>
-        <a class="row" href="https://www.youtube.com/watch?v=RgIyE1NLkUI" target="_blank" rel="noopener noreferrer">
+          <div><h3><a class="project-link" href="https://github.com/FredericEmmanuel/Quorum" target="_blank" rel="noopener noreferrer">Quorum</a></h3><p>Aplikasi web untuk mengelola anggota, kegiatan, pendaftaran, dan kehadiran Unit Kegiatan Mahasiswa (UKM). Dibuat dengan PHP murni + MySQL (PDO), tanpa framework.</p></div>
+          <button class="project-photo" type="button" aria-label="Buka pratinjau foto Quorum"><span>Foto proyek Quorum</span></button>
+          <a class="arrow" href="https://github.com/FredericEmmanuel/Quorum" target="_blank" rel="noopener noreferrer" aria-label="Buka proyek Quorum">↗</a>
+        </article>
+        <article class="row">
           <span class="meta">Kewarganegaraan, 2026</span>
-          <div><h3>Videografis Kewarganegaraan</h3><p>Berperan sebagai video editor, saya merangkai footage, mengolah visual dan audio, serta menyusun alur cerita agar pesan kewarganegaraan tersampaikan dengan jelas dan menarik.</p></div>
-          <figure class="project-photo" role="img" aria-label="Tempat foto videografis kewarganegaraan"><span>Foto videografis</span></figure>
-          <span class="arrow" aria-hidden="true">↗</span>
-        </a>
+          <div><h3><a class="project-link" href="https://www.youtube.com/watch?v=RgIyE1NLkUI" target="_blank" rel="noopener noreferrer">Videografis Kewarganegaraan</a></h3><p>Berperan sebagai video editor, saya merangkai footage, mengolah visual dan audio, serta menyusun alur cerita agar pesan kewarganegaraan tersampaikan dengan jelas dan menarik.</p></div>
+          <button class="project-photo" type="button" aria-label="Buka pratinjau foto videografis kewarganegaraan"><span>Foto videografis</span></button>
+          <a class="arrow" href="https://www.youtube.com/watch?v=RgIyE1NLkUI" target="_blank" rel="noopener noreferrer" aria-label="Buka videografis kewarganegaraan">↗</a>
+        </article>
         <article class="row">
           <span class="meta">Bootcamp</span>
           <div><h3>Genesis 1.0</h3><p>Dokumentasi Bootcamp Genesis 1.0.</p></div>
-          <figure class="project-photo" role="img" aria-label="Tempat foto Bootcamp Genesis 1.0"><span>Foto Bootcamp Genesis 1.0</span></figure>
+          <button class="project-photo" type="button" aria-label="Buka pratinjau foto Bootcamp Genesis 1.0"><span>Foto Bootcamp Genesis 1.0</span></button>
           <span class="arrow" aria-hidden="true">↗</span>
         </article>
       </div>
@@ -167,12 +175,12 @@ h2{font:400 2rem/1.1 var(--serif);margin:0}
     <div class="wrap">
       <div class="head"><h2>Blog</h2><p style="margin:0;color:var(--muted)">Kajian dan tulisan tentang hukum dan kebebasan berekspresi.</p></div>
       <div class="rows">
-        <a class="row" href="https://blog-sunyi-yang-di-usik.vercel.app/" target="_blank" rel="noopener noreferrer">
+        <article class="row">
           <span class="meta">Blog</span>
-          <div><h3>Sunyi Yang Diusik</h3><p>Blog tentang batas kebebasan berekspresi, dengan studi kasus Hari Raya Nyepi 2026 di Bali.</p></div>
-          <figure class="project-photo" role="img" aria-label="Tempat foto blog Sunyi Yang Diusik"><span>Foto blog</span></figure>
-          <span class="arrow" aria-hidden="true">↗</span>
-        </a>
+          <div><h3><a class="project-link" href="https://blog-sunyi-yang-di-usik.vercel.app/" target="_blank" rel="noopener noreferrer">Sunyi Yang Diusik</a></h3><p>Blog tentang batas kebebasan berekspresi, dengan studi kasus Hari Raya Nyepi 2026 di Bali.</p></div>
+          <button class="project-photo" type="button" aria-label="Buka pratinjau foto blog Sunyi Yang Diusik"><span>Foto blog</span></button>
+          <a class="arrow" href="https://blog-sunyi-yang-di-usik.vercel.app/" target="_blank" rel="noopener noreferrer" aria-label="Buka blog Sunyi Yang Diusik">↗</a>
+        </article>
       </div>
     </div>
   </section>
@@ -190,6 +198,12 @@ h2{font:400 2rem/1.1 var(--serif);margin:0}
   </section>
 </main>
 
+<dialog id="photoViewer" class="photo-viewer" aria-label="Pratinjau foto proyek">
+  <button class="photo-viewer-close" type="button">Tutup</button>
+  <img id="photoViewerImage" alt="" hidden>
+  <div id="photoViewerPlaceholder" class="photo-viewer-placeholder" hidden></div>
+</dialog>
+
 <script>
 (function(){
   var root=document.documentElement;
@@ -200,6 +214,28 @@ h2{font:400 2rem/1.1 var(--serif);margin:0}
     root.setAttribute("data-theme",next);
     try{localStorage.setItem("portfolio-theme",next)}catch(e){}
   });
+  var viewer=document.getElementById("photoViewer");
+  var viewerImage=document.getElementById("photoViewerImage");
+  var viewerPlaceholder=document.getElementById("photoViewerPlaceholder");
+  document.querySelectorAll(".project-photo").forEach(function(button){
+    button.addEventListener("click",function(){
+      var image=button.querySelector("img");
+      if(image){
+        viewerImage.src=image.src;
+        viewerImage.alt=image.alt;
+        viewerImage.hidden=false;
+        viewerPlaceholder.hidden=true;
+      }else{
+        viewerImage.removeAttribute("src");
+        viewerImage.hidden=true;
+        viewerPlaceholder.textContent=button.querySelector("span").textContent.trim()+" — foto belum ditambahkan.";
+        viewerPlaceholder.hidden=false;
+      }
+      viewer.showModal();
+    });
+  });
+  document.querySelector(".photo-viewer-close").addEventListener("click",function(){viewer.close()});
+  viewer.addEventListener("click",function(event){if(event.target===viewer)viewer.close()});
   var cb=document.getElementById("copyBtn"),em=document.getElementById("emailLink").textContent.trim();
   cb.addEventListener("click",function(){
     var t=document.createElement("textarea");t.value=em;t.setAttribute("readonly","");t.style.position="absolute";t.style.left="-9999px";
